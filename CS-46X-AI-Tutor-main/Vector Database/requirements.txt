@@ -1,0 +1,6 @@
+qdrant-client==1.7.0
+openai==1.8.0
+Markdown>=3.5.2
+python-dotenv
+tqdm
+nltk

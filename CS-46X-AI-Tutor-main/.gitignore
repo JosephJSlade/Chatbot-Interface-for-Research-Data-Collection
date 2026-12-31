@@ -1,0 +1,7 @@
+Website/node_modules
+Website/.env
+Flask Server with Docker/.env
+*.env
+Auto*Grader/*.csv
+Auto*Grader/*.jsonl
+Auto*Grader/*.txt

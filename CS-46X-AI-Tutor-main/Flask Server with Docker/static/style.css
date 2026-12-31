@@ -1,0 +1,226 @@
+@font-face {
+  font-family: "SanFrancisco";
+  src:
+    url("https://cdn.rawgit.com/AllThingsSmitty/fonts/25983b71/SanFrancisco/sanfranciscodisplay-regular-webfont.woff2") format("woff2"),
+    url("https://cdn.rawgit.com/AllThingsSmitty/fonts/25983b71/SanFrancisco/sanfranciscodisplay-regular-webfont.woff") format("woff");
+}
+
+body {
+  font-family: "SanFrancisco";
+  margin: 0;
+  padding: 0;
+  background-color: white; 
+  overflow: hidden;
+}
+
+p {
+  margin: 0;
+}
+
+li#first {
+  margin-top: 20px;
+}
+
+/*initial welcome text. Modify width if problems arise*/
+ul#intro > li {
+  position: relative;
+  left: 40px;
+  width: 90%;
+}
+
+#main-container {
+  display: flex;
+  height: 100vh; 
+  flex-direction: row;
+}
+
+#prompt-container {
+  flex: 1;
+  max-width: 70vh;
+  padding: 20px;
+}
+
+#prompt {
+  margin: 9.5px 0 0;
+  font-size: 1.15em;
+}
+
+#chat-container {
+  height: 95vh; 
+  flex: 1;
+  margin: 20px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  background-color: #f0f0f0;
+  border-radius: 10px;
+}
+
+#chat-box {
+  flex-grow: 1;
+  overflow-y: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent; 
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+}
+
+.chat-box p::before,
+.chat-box p::after {
+  bottom: -0.1rem;
+  content: "";
+  height: 1rem;
+  position: absolute;
+}
+
+#chat-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+#chat-box::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background-color: #ccc; 
+}
+
+#chat-box::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+b {
+  font-size: 1.25em;
+}
+
+.ai-message {
+  background-color: #d3d3d3; 
+  max-width: 70%;
+  align-self: flex-start;
+  padding: 10px;
+  margin: 0 0 10px;
+  border-radius: 10px;
+  position: relative;
+  word-wrap: break-word;
+  width: fit-content;
+}
+
+.left-tail:before {
+    content: "";
+    width: 0px;
+    height: 0px;
+    position: absolute;
+    border-left: 10px solid #d3d3d3;
+    border-right: 10px solid transparent;
+    border-top: 10px solid #d3d3d3;
+    border-bottom: 10px solid transparent;
+    left: 0px;
+    bottom: -10px;
+}
+.user-message {
+  background-color: #FFA500;
+  max-width: 70%;
+  align-self: flex-end;
+  padding: 10px;
+  margin: 0 0 10px;
+  border-radius: 10px;
+  position: relative;
+  word-wrap: break-word;
+  width: fit-content;
+}
+
+.right-tail:before {
+    content: "";
+    width: 0px;
+    height: 0px;
+    position: absolute;
+    border-left: 10px solid transparent;
+    border-right: 10px solid #FFA500;
+    border-top: 10px solid #FFA500;
+    border-bottom: 10px solid transparent;
+    right: 0px;
+    bottom: -10px;
+  }
+
+.topic {
+  color: white;
+}
+
+#user-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  padding: 10px;
+}
+
+#user-prompt {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: lightgrey; 
+  color: black;
+}
+
+button {
+  background-color: #FF8C00;
+  padding: 8px 16px;
+  border: 1px solid #FF8C00;
+  border-radius: 4px;
+}
+
+button:hover {
+  background-color: #FFA500;
+  border: 1px solid #FFA500;
+  cursor: pointer;
+}
+
+input:focus, textarea {
+  outline: none;
+}
+
+#error_message {
+  text-align: center;
+}
+
+/* Spinner */
+.spinner {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.spinner > div {
+  width: 10px;
+  height: 10px;
+  background-color: black;
+
+  border-radius: 100%;
+  display: inline-block;
+  -webkit-animation: sk-bouncedelay 1.4s infinite ease-in-out both;
+  animation: sk-bouncedelay 1.4s infinite ease-in-out both;
+}
+
+.spinner .bounce1 {
+  -webkit-animation-delay: -0.32s;
+  animation-delay: -0.32s;
+}
+
+.spinner .bounce2 {
+  -webkit-animation-delay: -0.16s;
+  animation-delay: -0.16s;
+}
+
+@-webkit-keyframes sk-bouncedelay {
+  0%, 80%, 100% { -webkit-transform: scale(0) }
+  40% { -webkit-transform: scale(1.0) }
+}
+
+@keyframes sk-bouncedelay {
+  0%, 80%, 100% { 
+    -webkit-transform: scale(0);
+    transform: scale(0);
+  } 40% { 
+    -webkit-transform: scale(1.0);
+    transform: scale(1.0);
+  }
+}

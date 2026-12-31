@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" media="screen">
+  <script src="https://cdn.socket.io/4.0.1/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/showdown@latest/dist/showdown.min.js"></script>
+  <script src="{{ url_for('static', filename='index.js') }}" charset="utf-8" defer></script>
+  <title>AI Tutor</title>
+</head>
+<body>
+  <script type="text/javascript">
+    var uuid = "{{ uuid }}";
+  </script>
+<body>
+    <div id="chat-container">
+        <div id="chat-box">
+          <ul id="intro" class="ai-message left-tail">
+            Hi, I'm your personal AI psychology tutor. How may I assist you? You might consider asking me questions like:
+            <li id="first">"What are successive approximations, and how does shaping utilize this concept to modify behavior? Provide an example of shaping a new study habit."</li>
+            <li>"What is reinforcement, and how do positive and negative reinforcement differ? Provide examples."</li>
+            <li>"Describe the four types of reinforcement schedules and discuss which might be most effective for changing a specific behavior, such as studying more regularly."</li>
+          </ul>
+        </div>
+        <div id="user-input">
+            <input type="text" id="user-prompt" placeholder="Type your message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+  </div>
+</body>
+</html>
